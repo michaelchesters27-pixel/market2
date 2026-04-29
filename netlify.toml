@@ -1,0 +1,22 @@
+[build]
+  publish = "public"
+  command = "npm run build"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Explicit scheduled function declaration.
+# Netlify wakes this every minute; refresh.js still controls the real 3/4/5-minute interval
+# and active windows, so it will not burn Twelve Data calls every minute.
+[functions."scheduled-refresh"]
+  schedule = "* * * * *"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[dev]
+  publish = "public"
+  functions = "netlify/functions"

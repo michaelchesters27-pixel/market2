@@ -1,0 +1,18 @@
+{
+  "name": "gold-market-data-hub",
+  "version": "1.0.0",
+  "description": "Private XAUUSD market data hub for REST candle storage plus optional WebSocket live price worker.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site - no build step required'",
+    "ws:worker": "node workers/twelvedata-websocket-worker.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.38.1"
+  }
+}

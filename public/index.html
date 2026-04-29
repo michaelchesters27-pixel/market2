@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gold Market Data Hub</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Private XAUUSD infrastructure</p>
+        <h1>Gold Market Data Hub</h1>
+        <p class="sub">One clean place to pull Twelve Data candles, store them in Supabase, and feed your scanners/referee from the same source.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshBtn" class="primary">Run Hub Refresh</button>
+        <button id="stateBtn" class="secondary">Refresh Dashboard</button>
+      </div>
+    </header>
+
+    <section id="alert" class="alert hidden"></section>
+
+    <section class="grid top-grid">
+      <article class="card status-card">
+        <div class="card-label">REST candle engine</div>
+        <div id="restStatus" class="big-status">Loading...</div>
+        <div id="restMeta" class="muted">Checking hub state...</div>
+      </article>
+      <article class="card status-card">
+        <div class="card-label">WebSocket live price</div>
+        <div id="wsStatus" class="big-status">Loading...</div>
+        <div id="wsMeta" class="muted">Optional live-price worker</div>
+      </article>
+      <article class="card status-card">
+        <div class="card-label">Current schedule</div>
+        <div id="scheduleStatus" class="big-status">Loading...</div>
+        <div id="scheduleMeta" class="muted">08:00–11:00 and 13:30–16:00 by default</div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card wide">
+        <div class="section-title">
+          <div>
+            <h2>Latest candles</h2>
+            <p>Scanners should only trust the hub when each required timeframe is fresh.</p>
+          </div>
+        </div>
+        <div id="candlesGrid" class="candles-grid"></div>
+      </article>
+
+      <article class="card">
+        <h2>Live price</h2>
+        <div id="livePrice" class="live-price">--</div>
+        <p id="liveMeta" class="muted">WebSocket worker is optional and can be turned on later.</p>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card wide">
+        <h2>Runtime settings</h2>
+        <div class="settings-grid">
+          <label>
+            Morning start
+            <input id="morningStart" type="time" />
+          </label>
+          <label>
+            Morning finish
+            <input id="morningEnd" type="time" />
+          </label>
+          <label>
+            Afternoon start
+            <input id="afternoonStart" type="time" />
+          </label>
+          <label>
+            Afternoon finish
+            <input id="afternoonEnd" type="time" />
+          </label>
+          <label>
+            Scan interval
+            <select id="scanInterval">
+              <option value="3">Every 3 minutes</option>
+              <option value="4">Every 4 minutes</option>
+              <option value="5">Every 5 minutes</option>
+              <option value="10">Every 10 minutes</option>
+              <option value="15">Every 15 minutes</option>
+              <option value="30">Every 30 minutes</option>
+              <option value="60">Every 60 minutes</option>
+            </select>
+          </label>
+          <label>
+            Extended finish time
+            <input id="extendedFinish" type="time" />
+          </label>
+          <label class="toggle-row">
+            <input id="continueOutside" type="checkbox" />
+            <span>Continue scanning outside normal hours</span>
+          </label>
+          <label class="toggle-row">
+            <input id="websocketEnabled" type="checkbox" />
+            <span>WebSocket/live-price worker enabled</span>
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="saveSettingsBtn" class="primary">Save Settings</button>
+          <button id="resetSettingsBtn" class="secondary">Reset Defaults</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Hub endpoints</h2>
+        <div class="endpoint-list">
+          <code>/api/health</code>
+          <code>/api/state</code>
+          <code>/api/refresh?force=1</code>
+          <code>/api/candles?symbol=XAUUSD&amp;timeframe=M15</code>
+        </div>
+        <p class="muted">Later, your scanners can read candle data from this hub instead of calling Twelve Data directly.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Recent hub log</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Status</th><th>Calls</th><th>Message</th></tr></thead>
+          <tbody id="logBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
